@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Dekripsi Transposisi Myszkowski</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palet Warna Baru: Deep Indigo & Amber */
+            --primary-color: #312E81; /* Indigo Gelap */
+            --primary-light: #E0E7FF; /* Indigo Terang */
+            --accent-color: #F59E0B; /* Amber/Kuning */
+            --accent-light: #FEF3C7; /* Amber Terang */
+            --bg-color: #F3F4F6; /* Abu-abu sangat terang */
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+            --success-green: #059669;
+            --success-bg: #ECFDF5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #4338CA);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            margin-bottom: -20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #C7D2FE;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Highlight Result Box (Top) */
+        .result-box {
+            background-color: var(--success-bg);
+            border: 1px solid #A7F3D0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .result-box p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .result-box h3 {
+            font-size: 28px;
+            color: var(--success-green);
+            letter-spacing: 2px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .form-group input[readonly] {
+            background-color: var(--bg-color);
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        /* Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 16px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 12px 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #F9FAFB;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Specific Table Colors */
+        .key-table th {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+        }
+
+        .matrix-table td {
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        /* Info Text */
+        .info-text {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+        
+        .info-text span {
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        /* List Algoritma */
+        ol {
+            padding-left: 20px;
+            font-size: 14px;
+        }
+        
+        ol li {
+            margin-bottom: 8px;
+        }
+
+        /* Flowchart */
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .flowchart-node {
+            background-color: #F8FAFC;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 2px 4px rgba(49, 46, 129, 0.1);
+        }
+
+        .flowchart-arrow {
+            color: var(--primary-color);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .highlight-text {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Aplikasi Dekripsi<br>Transposisi Myszkowski</h1>
+        <p>Perhitungan ciphertext menjadi plaintext beserta tabel proses dan flowchart.</p>
+    </header>
+
+    <div class="container">
+        <!-- Hasil Plaintext (Top) -->
+        <div class="card">
+            <h2>Plaintext (Hasil Dekripsi)</h2>
+            <div class="result-box">
+                <p>Plaintext ditampilkan terlebih dahulu di bagian awal aplikasi.</p>
+                <h3 id="top-result">Maria delviana berti</h3>
+            </div>
+        </div>
+
+        <!-- Input Data -->
+        <div class="card">
+            <h2>Masukkan Data</h2>
+            <div class="form-group">
+                <label>Plaintext (teks asli)</label>
+                <!-- Menggunakan data dari tugas Python Anda -->
+                <input type="text" id="input-plaintext" value="Maria delviana berti" placeholder="Masukkan plaintext...">
+            </div>
+            <div class="form-group">
+                <label>Kata Kunci</label>
+                <input type="text" id="input-key" value="elen" placeholder="Masukkan kunci...">
+            </div>
+            <div class="form-group">
+                <label>Cipherteks (muncul otomatis)</label>
+                <input type="text" id="input-ciphertext" readonly value="">
+            </div>
+        </div>
+
+        <!-- 1. Urutan Abjad -->
+        <div class="card">
+            <h2>1. Urutan Abjad Kata Kunci</h2>
+            <div class="table-wrapper">
+                <table class="key-table" id="table-key-order">
+                    <!-- Diisi via JS -->
+                </table>
+            </div>
+        </div>
+
+        <!-- 2. Perhitungan & Tabel -->
+        <div class="card">
+            <h2>2. Perhitungan dan Tabel Dekripsi</h2>
+            <p class="info-text">Jumlah karakter cipherteks = <span id="lbl-cipher-len">0</span></p>
+            <p class="info-text">Jumlah kolom = panjang kunci = <span id="lbl-key-len">0</span></p>
+            <p class="info-text">Jumlah baris = pembulatan ke atas (<span id="lbl-cipher-len-2">0</span> ÷ <span id="lbl-key-len-2">0</span>) = <span id="lbl-rows">0</span></p>
+            
+            <br>
+            <div class="badge">Tabel hasil pengisian dekripsi — seluruh baris ditampilkan</div>
+            
+            <div class="table-wrapper">
+                <table class="matrix-table" id="table-decryption">
+                    <!-- Diisi via JS -->
+                </table>
+            </div>
+        </div>
+
+        <!-- 3. Hasil Plaintext (Bawah) -->
+        <div class="card">
+            <h2>3. Hasil Plaintext</h2>
+            <p class="info-text" style="color: var(--text-muted);">Cipherteks</p>
+            <p class="info-text" style="font-weight: 600; font-size: 16px; margin-bottom: 16px;" id="res-ciphertext">-</p>
+            
+            <p class="info-text" style="color: var(--text-muted);">Hasil sebelum karakter pengisi dihapus</p>
+            <p class="info-text" style="font-weight: 600; font-size: 16px; margin-bottom: 16px;" id="res-padded">-</p>
+            
+            <p class="info-text" style="color: var(--text-muted);">Plaintext setelah karakter pengisi dihapus</p>
+            <p class="info-text highlight-text" style="font-size: 24px; letter-spacing: 1px;" id="res-final">-</p>
+        </div>
+
+        <!-- 4. Langkah Algoritma -->
+        <div class="card">
+            <h2>4. Langkah Algoritma</h2>
+            <ol>
+                <li>Masukkan plaintext dan kata kunci. (Spasi pada plaintext diubah menjadi '-')</li>
+                <li>Urutkan huruf unik pada kata kunci secara alfabetis. Huruf yang sama memperoleh nomor urutan yang sama.</li>
+                <li>Bentuk tabel plaintext dengan <span id="lbl-cols-step">0</span> kolom dan <span id="lbl-rows-step">0</span> baris; tambahkan karakter pengisi '@' bila perlu.</li>
+                <li>Baca kolom berdasarkan urutan angka (untuk angka yang sama, baca menyilang per baris) untuk membentuk ciphertext.</li>
+                <li>Lakukan proses dekripsi dengan mengisi kembali tabel menggunakan ciphertext dan membaca tabel dari kiri ke kanan. Kembalikan '-' menjadi spasi dan hapus '@'.</li>
+            </ol>
+        </div>
+
+        <!-- Flowchart -->
+        <div class="card" style="background: transparent; border: none; box-shadow: none; padding: 0;">
+            <div class="flowchart">
+                <div class="flowchart-node">Urutkan huruf kunci berdasarkan abjad; huruf sama mendapat nomor sama</div>
+                <div class="flowchart-arrow">↓</div>
+                
+                <div class="flowchart-node">Hitung jumlah baris dan bentuk kelompok posisi setiap nomor</div>
+                <div class="flowchart-arrow">↓</div>
+                
+                <div class="flowchart-node">Isi kolom: nomor unik dari atas ke bawah; nomor berulang menyilang per baris</div>
+                <div class="flowchart-arrow">↓</div>
+                
+                <div class="flowchart-node">Baca tabel dari kiri ke kanan per baris</div>
+                <div class="flowchart-arrow">↓</div>
+                
+                <div class="flowchart-node">Hilangkan karakter pengisi '@' dan ubah '-' kembali menjadi spasi</div>
+                <div class="flowchart-arrow">↓</div>
+                
+                <div class="flowchart-node" style="background-color: var(--primary-color); color: white;">Tampilkan plaintext</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Karakter pengisi (padding) sesuai kode Python
+        const PAD_CHAR = '@';
+
+        function updateUI() {
+            // Ambil nilai input
+            let rawPlaintext = document.getElementById('input-plaintext').value;
+            let key = document.getElementById('input-key').value;
+
+            // Validasi input kosong
+            if (!rawPlaintext || !key) return;
+
+            // 1. Sesuai kode Python: Ubah spasi menjadi '-' sebelum diproses
+            let processedPlaintext = rawPlaintext.replace(/ /g, '-');
+
+            // 2. Hitung Panjang dan Baris
+            const keyLen = key.length;
+            const textLen = processedPlaintext.length;
+            const rows = Math.ceil(textLen / keyLen);
+
+            // Update teks info ke UI
+            document.getElementById('lbl-cipher-len').innerText = textLen;
+            document.getElementById('lbl-key-len').innerText = keyLen;
+            document.getElementById('lbl-cipher-len-2').innerText = textLen;
+            document.getElementById('lbl-key-len-2').innerText = keyLen;
+            document.getElementById('lbl-rows').innerText = rows;
+            document.getElementById('lbl-cols-step').innerText = keyLen;
+            document.getElementById('lbl-rows-step').innerText = rows;
+
+            // 3. Buat Urutan Abjad Kunci (Sesuai fungsi get_key_order Python)
+            const uniqueChars = [...new Set(key.split(''))].sort();
+            const keyOrder = key.split('').map(char => uniqueChars.indexOf(char) + 1);
+
+            // Render Tabel Urutan Abjad
+            renderKeyTable(key, keyOrder);
+
+            // 4. Buat Matriks Enkripsi (Plaintext -> Ciphertext)
+            let paddedPlaintext = processedPlaintext.padEnd(rows * keyLen, PAD_CHAR);
+            let matrix = [];
+            let index = 0;
+            for (let r = 0; r < rows; r++) {
+                let row = [];
+                for (let c = 0; c < keyLen; c++) {
+                    row.push(paddedPlaintext[index++]);
+                }
+                matrix.push(row);
+            }
+
+            // Dapatkan Ciphertext berdasarkan urutan kunci
+            let ciphertextArr = [];
+            let maxOrder = Math.max(...keyOrder);
+            
+            for (let order = 1; order <= maxOrder; order++) {
+                let cols = [];
+                for (let i = 0; i < keyOrder.length; i++) {
+                    if (keyOrder[i] === order) cols.push(i);
+                }
+                
+                if (cols.length === 1) {
+                    // Jika hanya 1 kolom, baca dari atas ke bawah
+                    let c = cols[0];
+                    for (let r = 0; r < rows; r++) {
+                        ciphertextArr.push(matrix[r][c]);
+                    }
+                } else {
+                    // Jika lebih dari 1 kolom (huruf sama), baca MENYILANG per baris
+                    for (let r = 0; r < rows; r++) {
+                        for (let c of cols) {
+                            ciphertextArr.push(matrix[r][c]);
+                        }
+                    }
+                }
+            }
+            
+            let ciphertext = ciphertextArr.join('');
+            document.getElementById('input-ciphertext').value = ciphertext;
+            document.getElementById('res-ciphertext').innerText = ciphertext;
+
+            // 5. Proses Dekripsi (Ciphertext -> Matriks Kosong -> Plaintext)
+            let decryptMatrix = Array.from({ length: rows }, () => Array(keyLen).fill(''));
+            let cIndex = 0;
+
+            for (let order = 1; order <= maxOrder; order++) {
+                let cols = [];
+                for (let i = 0; i < keyOrder.length; i++) {
+                    if (keyOrder[i] === order) cols.push(i);
+                }
+                
+                if (cols.length === 1) {
+                    let c = cols[0];
+                    for (let r = 0; r < rows; r++) {
+                        decryptMatrix[r][c] = ciphertext[cIndex++];
+                    }
+                } else {
+                    for (let r = 0; r < rows; r++) {
+                        for (let c of cols) {
+                            decryptMatrix[r][c] = ciphertext[cIndex++];
+                        }
+                    }
+                }
+            }
+
+            // Render Tabel Dekripsi
+            renderDecryptTable(key, keyOrder, decryptMatrix);
+
+            // 6. Baca hasil akhir
+            let resultString = "";
+            for (let r = 0; r < rows; r++) {
+                resultString += decryptMatrix[r].join('');
+            }
+
+            document.getElementById('res-padded').innerText = resultString;
+            
+            // Sesuai kode Python: Ubah '-' kembali jadi spasi, hapus '@'
+            let finalString = resultString.replace(/-/g, ' ').replace(/@/g, '');
+            
+            // Tampilkan ke atas dan bawah
+            document.getElementById('top-result').innerText = finalString;
+            document.getElementById('res-final').innerText = finalString;
+        }
+
+        function renderKeyTable(key, keyOrder) {
+            let tableHTML = `
+                <tr>
+                    <th>Huruf</th>
+                    ${key.split('').map(c => `<td>${c.toUpperCase()}</td>`).join('')}
+                </tr>
+                <tr>
+                    <th>Urutan</th>
+                    ${keyOrder.map(o => `<td>${o}</td>`).join('')}
+                </tr>
+            `;
+            document.getElementById('table-key-order').innerHTML = tableHTML;
+        }
+
+        function renderDecryptTable(key, keyOrder, matrix) {
+            let tableHTML = `
+                <tr>
+                    <th>Kolom</th>
+                    ${key.split('').map(c => `<th>${c.toUpperCase()}</th>`).join('')}
+                </tr>
+                <tr>
+                    <th>Urutan</th>
+                    ${keyOrder.map(o => `<td>${o}</td>`).join('')}
+                </tr>
+            `;
+
+            matrix.forEach((row, i) => {
+                tableHTML += `
+                    <tr>
+                        <th>Baris ${i + 1}</th>
+                        ${row.map(cell => `<td>${cell}</td>`).join('')}
+                    </tr>
+                `;
+            });
+
+            document.getElementById('table-decryption').innerHTML = tableHTML;
+        }
+
+        // Tambahkan event listener pada input
+        document.getElementById('input-plaintext').addEventListener('input', updateUI);
+        document.getElementById('input-key').addEventListener('input', updateUI);
+
+        // Jalankan pertama kali saat halaman dibuka
+        updateUI();
+    </script>
+</body>
+</html>
